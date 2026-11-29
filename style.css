@@ -46,22 +46,24 @@ nav ul a:hover{background:var(--ink);color:var(--yellow)}
 .photos{position:relative;padding-bottom:148px;--upper-card-bottom:128px}
 .photos .main{position:relative;z-index:1;width:78%;margin-inline:auto}
 .photos .main img{object-position:center 30%}
-.photos .second{position:absolute;left:-8%;bottom:var(--upper-card-bottom);width:58%;background:var(--cyan);transform:rotate(-4deg);z-index:4;--active-scale:1.22}
-.photos .second img{aspect-ratio:1/1;object-position:center 5%}
-.photos .ngawi{position:absolute;top:clamp(26px,4vw,50px);right:-1%;width:45%;background:var(--paper);transform:rotate(6deg);transform-origin:right center;z-index:3;--active-scale:1.22}
+.photos .second,.photos .ngawi{position:absolute;bottom:var(--upper-card-bottom);width:58%;background:var(--cyan);z-index:4;--active-scale:1.22}
+.photos .second{left:-12px;transform:rotate(-4deg);transform-origin:left center}
+.photos .ngawi{right:-12px;transform:rotate(4deg);transform-origin:right center}
+.photos .second img,.photos .ngawi img{aspect-ratio:1/1;height:auto;object-position:center 5%}
 .photos .project-photo{position:absolute;right:1%;bottom:0;width:57%;transform-origin:right center;--active-scale:1.22}
-.photos .ngawi img,.photos .project-photo img{aspect-ratio:auto;height:auto}
-.photos .project-location{right:-3%;bottom:var(--upper-card-bottom);background:var(--green);transform:rotate(5deg);z-index:4}
+.photos .project-photo img{aspect-ratio:auto;height:auto}
+.photos .project-location{top:clamp(26px,4vw,50px);right:-1%;bottom:auto;width:45%;background:var(--green);transform:rotate(5deg);z-index:3}
 .photos .project-drone{background:var(--paper);transform:rotate(-4deg);z-index:3}
 .photos .project-trail{left:-6%;right:auto;bottom:4px;width:51%;background:var(--pink);transform:rotate(4deg);transform-origin:left center;z-index:3}
 .photos .second figcaption,.photos .ngawi figcaption,.photos .project-photo figcaption{font-size:15px;padding:8px 12px}
+.photos .second figcaption,.photos .ngawi figcaption{display:grid;align-content:center;min-height:calc(3.1em + 16px)}
 
 /* Kartu bergeser saat kursor mendekat, lalu kartu terdekat tampil di depan. */
 .hero{overflow-x:clip}
 .photo{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
 .photos.near .main{transform:translate(12px,-8px) rotate(5deg) scale(1.025)}
-.photos.near .second{transform:translate(-13px,9px) rotate(-8deg) scale(1.04)}
-.photos.near .ngawi{transform:translateY(-8px) rotate(8deg)}
+.photos.near .second{transform:translate(5px,9px) rotate(-6deg) scale(1.025)}
+.photos.near .ngawi{transform:translate(-5px,9px) rotate(6deg) scale(1.025)}
 .photos.near .project-location{transform:translate(8px,-5px) rotate(8deg)}
 .photos.near .project-drone{transform:translate(9px,8px) rotate(-7deg)}
 .photos.near .project-trail{transform:translate(-8px,6px) rotate(7deg)}
@@ -142,9 +144,8 @@ footer{background:var(--ink);color:var(--yellow);padding:22px 0;font-weight:800}
 
 @media (max-width:860px){
   .hero .wrap,.about,.skillcols{grid-template-columns:1fr}
-  .photos{max-width:360px;margin-left:14px;padding-bottom:128px;--upper-card-bottom:112px}
-  .photos .second{left:-14px}
-  .photos .project-location{right:0}
+  .photos{max-width:360px;margin-inline:14px;padding-bottom:128px;--upper-card-bottom:112px}
+  .photos .second figcaption,.photos .ngawi figcaption{font-size:clamp(12px,3.5vw,15px);padding-inline:8px}
   .job{grid-template-columns:1fr}
   .job .yr{padding:12px 18px;font-size:22px}
   .grid{grid-template-columns:1fr}
