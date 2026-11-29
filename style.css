@@ -52,11 +52,14 @@ nav ul a:hover{background:var(--ink);color:var(--yellow)}
 .photos .second img,.photos .ngawi img{aspect-ratio:1/1;height:auto;object-position:center 5%}
 .photos .project-photo{position:absolute;bottom:0;width:57%;--active-scale:1.22}
 .photos .project-photo img{aspect-ratio:auto;height:auto}
-.photos .project-location{inset-inline:0;bottom:calc(var(--upper-card-bottom) - 42px);width:46%;margin-inline:auto;background:var(--green);transform:rotate(2deg);z-index:6}
+.photos .project-location,.photos .project-trail{width:51%}
+.photos .project-location img,.photos .project-trail img{box-sizing:content-box;aspect-ratio:42/25}
+.photos .project-location{inset-inline:0;bottom:calc(var(--upper-card-bottom) - 42px);margin-inline:auto;background:var(--green);transform:rotate(2deg);z-index:6}
 .photos .project-drone{left:-6%;background:var(--paper);transform:rotate(-4deg);transform-origin:left center;z-index:5}
-.photos .project-trail{right:-3%;bottom:4px;width:51%;background:var(--pink);transform:rotate(4deg);transform-origin:right center;z-index:5}
+.photos .project-trail{right:-3%;bottom:4px;background:var(--pink);transform:rotate(4deg);transform-origin:right center;z-index:0}
 .photos .second figcaption,.photos .ngawi figcaption,.photos .project-photo figcaption{font-size:15px;padding:8px 12px}
 .photos .second figcaption,.photos .ngawi figcaption{display:grid;align-content:center;min-height:calc(3.1em + 16px)}
+.photos .project-location figcaption,.photos .project-trail figcaption{display:grid;align-content:center;line-height:1.4;min-height:calc(2.8em + 16px)}
 
 /* Kartu bergeser saat kursor mendekat, lalu kartu terdekat tampil di depan. */
 .hero{overflow-x:clip}
@@ -145,7 +148,7 @@ footer{background:var(--ink);color:var(--yellow);padding:22px 0;font-weight:800}
 @media (max-width:860px){
   .hero .wrap,.about,.skillcols{grid-template-columns:1fr}
   .photos{max-width:360px;margin-inline:14px;padding-bottom:128px;--upper-card-bottom:112px}
-  .photos .second figcaption,.photos .ngawi figcaption{font-size:clamp(12px,3.5vw,15px);padding-inline:8px}
+  .photos .second figcaption,.photos .ngawi figcaption,.photos .project-location figcaption,.photos .project-trail figcaption{font-size:clamp(12px,3.5vw,15px);padding-inline:8px}
   .job{grid-template-columns:1fr}
   .job .yr{padding:12px 18px;font-size:22px}
   .grid{grid-template-columns:1fr}
