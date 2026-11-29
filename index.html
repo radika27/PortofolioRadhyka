@@ -51,29 +51,21 @@ nav ul a:hover{background:var(--ink);color:var(--yellow)}
 .btn:hover{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
 .btn.dark{background:var(--ink);color:var(--yellow)}
 .photo{border:var(--border);box-shadow:var(--shadow);background:var(--pink)}
-.photo img{aspect-ratio:4/5;object-fit:cover;width:100%;border-bottom:var(--border)}
-.photo figcaption{font-family:var(--display);padding:12px 16px;font-size:18px}
-/* Foto profil dan pratinjau proyek bertumpuk di bagian pembuka. */
-.photos{position:relative;padding-bottom:148px;--upper-card-bottom:128px}
-.photos .main{position:relative;z-index:1;width:78%;margin-inline:auto}
-.photos .main img{object-position:center 30%}
-.photos .second{position:absolute;left:-8%;bottom:var(--upper-card-bottom);width:58%;background:var(--cyan);transform:rotate(-4deg);z-index:4;--active-scale:1.22}
-.photos .second img{aspect-ratio:1/1;object-position:center 5%}
-.photos .project-photo{position:absolute;right:1%;bottom:0;width:57%;transform-origin:right center;--active-scale:1.22}
-.photos .project-photo img{aspect-ratio:auto;height:auto}
-.photos .project-location{right:-3%;bottom:var(--upper-card-bottom);background:var(--green);transform:rotate(5deg);z-index:4}
-.photos .project-drone{background:var(--paper);transform:rotate(-4deg);z-index:3}
-.photos .project-trail{left:-6%;right:auto;bottom:4px;width:51%;background:var(--pink);transform:rotate(4deg);transform-origin:left center;z-index:3}
-.photos .second figcaption,.photos .project-photo figcaption{font-size:15px;padding:8px 12px}
+.photo img{width:100%;height:auto;border-bottom:var(--border)}
+.photo figcaption{font-family:var(--display);font-size:15px;padding:8px 12px}
+/* Pratinjau proyek bertumpuk di bagian pembuka. */
+.photos{position:relative;align-self:center;padding-bottom:clamp(88px,10vw,112px)}
+.photos .project-location{position:relative;width:92%;margin-inline:auto;background:var(--green);transform:rotate(2deg);z-index:1}
+.photos .project-drone,.photos .project-trail{position:absolute;bottom:0;width:52%;--active-scale:1.22}
+.photos .project-drone{left:0;background:var(--paper);transform:rotate(-4deg);transform-origin:left center;z-index:2}
+.photos .project-trail{right:0;bottom:8px;transform:rotate(4deg);transform-origin:right center;z-index:3}
 
 /* Kartu bergeser saat kursor mendekat, lalu kartu terdekat tampil di depan. */
 .hero{overflow-x:clip}
 .photo{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
-.photos.near .main{transform:translate(12px,-8px) rotate(5deg) scale(1.025)}
-.photos.near .second{transform:translate(-13px,9px) rotate(-8deg) scale(1.04)}
-.photos.near .project-location{transform:translate(8px,-5px) rotate(8deg)}
-.photos.near .project-drone{transform:translate(9px,8px) rotate(-7deg)}
-.photos.near .project-trail{transform:translate(-8px,6px) rotate(7deg)}
+.photos.near .project-location{transform:translateY(-5px) rotate(4deg)}
+.photos.near .project-drone{transform:translate(-7px,8px) rotate(-7deg)}
+.photos.near .project-trail{transform:translate(7px,6px) rotate(7deg)}
 .photos.near .photo.is-active{z-index:5;transform:translateY(-12px) rotate(0deg) scale(var(--active-scale,1.14));box-shadow:14px 14px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){.photo{transition:none}}
 
@@ -151,9 +143,7 @@ footer{background:var(--ink);color:var(--yellow);padding:22px 0;font-weight:800}
 
 @media (max-width:860px){
   .hero .wrap,.about,.skillcols{grid-template-columns:1fr}
-  .photos{max-width:360px;margin-left:14px;padding-bottom:128px;--upper-card-bottom:112px}
-  .photos .second{left:-14px}
-  .photos .project-location{right:0}
+  .photos{width:100%;max-width:360px;margin-inline:auto}
   .job{grid-template-columns:1fr}
   .job .yr{padding:12px 18px;font-size:22px}
   .grid{grid-template-columns:1fr}
@@ -190,23 +180,15 @@ footer{background:var(--ink);color:var(--yellow);padding:22px 0;font-weight:800}
       </div>
     </div>
     <div class="photos">
-      <figure class="photo main">
-        <img src="baju-merah-2.jpeg" alt="Radhyka Galih Pranata berseragam merah di lahan terbuka">
-        <figcaption>Lapangan dulu, peta kemudian.</figcaption>
-      </figure>
-      <figure class="photo second">
-        <img src="baju-abu.jpeg" alt="Radhyka Galih Pranata di hamparan rumput kering saat survei">
-        <figcaption>Survei lapangan.</figcaption>
-      </figure>
-      <figure class="photo project-photo project-location">
+      <figure class="photo project-location">
         <img src="project-1.png" width="2560" height="1524" alt="Aplikasi Cek Lokasi Foto menampilkan titik GPS dan dokumentasi lapangan di peta">
         <figcaption>Cek Lokasi Foto</figcaption>
       </figure>
-      <figure class="photo project-photo project-drone">
+      <figure class="photo project-drone">
         <img src="project-2.png" width="2560" height="1600" alt="Aplikasi Drone STA menampilkan video Saluran Primer Wanam dengan label STA dan minimap">
         <figcaption>Drone Station</figcaption>
       </figure>
-      <figure class="photo project-photo project-trail">
+      <figure class="photo project-trail">
         <img src="project-3.png" width="2558" height="1520" alt="TopoTrail menampilkan jalur pendakian di peta dan grafik profil elevasi">
         <figcaption>TopoTrail</figcaption>
       </figure>
