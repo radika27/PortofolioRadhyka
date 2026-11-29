@@ -1,542 +1,453 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Radhyka Galih Pranata - GIS Specialist Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radhyka Galih Pranata – GIS Specialist, Map Analyst, Drone Pilot</title>
+<meta name="description" content="Portofolio Radhyka Galih Pranata: GIS, pemetaan drone, dan WebGIS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+/* ===== UBAH WARNA & FONT DI SINI SAJA ===== */
+:root{
+  --yellow:#FFE600;   /* warna utama (khas Vox) */
+  --ink:#000;         /* hitam untuk teks & garis */
+  --paper:#fff;
+  --pink:#FF6FB5;
+  --cyan:#4DE0FF;
+  --green:#8CFF7A;
+  --border:4px solid var(--ink);
+  --shadow:8px 8px 0 var(--ink);
+  --display:'Archivo Black','Arial Black',Impact,sans-serif;
+  --body:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;letter-spacing:-.02em}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:var(--yellow);border-bottom:var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--display);font-size:22px;text-decoration:none;background:var(--ink);color:var(--yellow);padding:4px 12px}
+nav ul{display:flex;gap:4px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ul a{display:block;padding:6px 12px;font-weight:800;text-decoration:none;white-space:nowrap}
+nav ul a:hover{background:var(--ink);color:var(--yellow)}
+
+/* HERO */
+.hero{background:var(--yellow);border-bottom:var(--border);padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}
+.hero h1{font-size:clamp(46px,8vw,104px)}
+@media (width > 860px){.hero h1{text-box:trim-start cap alphabetic}}
+.hero h1 span{display:inline-block;background:var(--ink);color:var(--yellow);padding:0 .15em;margin-top:.1em}
+.hero p.lead{font-size:22px;font-weight:600;max-width:30ch;margin:28px 0}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;font-weight:800;text-decoration:none;background:var(--paper);border:var(--border);padding:12px 22px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.btn.dark{background:var(--ink);color:var(--yellow)}
+.photo{border:var(--border);box-shadow:var(--shadow);background:var(--pink)}
+.photo img{aspect-ratio:4/5;object-fit:cover;width:100%;border-bottom:var(--border)}
+.photo figcaption{font-family:var(--display);padding:12px 16px;font-size:18px}
+/* Foto profil dan pratinjau proyek bertumpuk di bagian pembuka. */
+.photos{position:relative;padding-bottom:148px;--upper-card-bottom:128px}
+.photos .main{position:relative;z-index:1;width:78%;margin-inline:auto}
+.photos .main img{object-position:center 30%}
+.photos .second{position:absolute;left:-8%;bottom:var(--upper-card-bottom);width:58%;background:var(--cyan);transform:rotate(-4deg);z-index:4;--active-scale:1.22}
+.photos .second img{aspect-ratio:1/1;object-position:center 5%}
+.photos .project-photo{position:absolute;right:1%;bottom:0;width:57%;transform-origin:right center;--active-scale:1.22}
+.photos .project-photo img{aspect-ratio:auto;height:auto}
+.photos .project-location{right:-3%;bottom:var(--upper-card-bottom);background:var(--green);transform:rotate(5deg);z-index:4}
+.photos .project-drone{background:var(--paper);transform:rotate(-4deg);z-index:3}
+.photos .project-trail{left:-6%;right:auto;bottom:4px;width:51%;background:var(--pink);transform:rotate(4deg);transform-origin:left center;z-index:3}
+.photos .second figcaption,.photos .project-photo figcaption{font-size:15px;padding:8px 12px}
+
+/* Kartu bergeser saat kursor mendekat, lalu kartu terdekat tampil di depan. */
+.hero{overflow-x:clip}
+.photo{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.photos.near .main{transform:translate(12px,-8px) rotate(5deg) scale(1.025)}
+.photos.near .second{transform:translate(-13px,9px) rotate(-8deg) scale(1.04)}
+.photos.near .project-location{transform:translate(8px,-5px) rotate(8deg)}
+.photos.near .project-drone{transform:translate(9px,8px) rotate(-7deg)}
+.photos.near .project-trail{transform:translate(-8px,6px) rotate(7deg)}
+.photos.near .photo.is-active{z-index:5;transform:translateY(-12px) rotate(0deg) scale(var(--active-scale,1.14));box-shadow:14px 14px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.photo{transition:none}}
+
+/* TICKER (satu-satunya animasi otomatis) */
+.ticker{background:var(--ink);color:var(--yellow);overflow:hidden;white-space:nowrap;border-bottom:var(--border)}
+.ticker div{display:inline-block;padding:14px 0;font-family:var(--display);font-size:22px;animation:slide 28s linear infinite}
+.ticker span{margin:0 28px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}.btn,.card{transition:none}html{scroll-behavior:auto}}
+
+/* SECTIONS */
+section{padding:80px 0;border-bottom:var(--border)}
+.head{display:flex;align-items:flex-end;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font-size:clamp(40px,6vw,72px)}
+.head .tag{font-weight:800;border:var(--border);padding:2px 12px;background:var(--yellow)}
+
+/* ABOUT */
+#about{background:var(--paper)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about p{font-size:22px;max-width:38ch}
+.about blockquote{font-family:var(--display);font-size:clamp(28px,4vw,44px);line-height:1.05;margin-top:32px;padding-left:20px;border-left:12px solid var(--pink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{border:var(--border);padding:20px;font-family:var(--display);font-size:24px;line-height:1.05;min-height:130px;display:flex;align-items:flex-end}
+.stat:nth-child(1){background:var(--cyan)}.stat:nth-child(2){background:var(--green)}
+.stat:nth-child(3){background:var(--pink)}.stat:nth-child(4){background:var(--yellow)}
+
+/* EXPERIENCE: kronologi, jadi tahun adalah penandanya */
+#experience{background:var(--cyan)}
+.job{display:grid;grid-template-columns:170px 1fr;border:var(--border);background:var(--paper);box-shadow:var(--shadow);margin-bottom:28px}
+.job .yr{background:var(--ink);color:var(--yellow);font-family:var(--display);font-size:28px;line-height:1;padding:22px 18px}
+.job .body{padding:22px 26px}
+.job h3{font-size:28px;margin-bottom:4px}
+.job .org{font-weight:800;margin-bottom:12px}
+.job ul{padding-left:20px}
+.job li{margin-bottom:4px}
+
+/* TRIO */
+#background{background:var(--paper)}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.card{border:var(--border);padding:26px;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s}
+.card h3{font-size:28px;margin-bottom:10px}
+.card small{display:block;font-weight:800;margin-bottom:12px}
+.card ul{padding-left:20px}
+.c-pink{background:var(--pink)}.c-green{background:var(--green)}.c-yellow{background:var(--yellow)}
+.certs{list-style:none;padding:0!important}
+.certs li{border-top:3px solid var(--ink);padding:10px 0;font-weight:800}
+.certs li:first-child{border-top:0}
+.certs i{display:block;font-style:normal;font-weight:400}
+
+/* PROJECTS */
+#projects{background:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.proj{background:var(--paper);display:flex;flex-direction:column}
+.proj:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+.proj p{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:3px solid var(--ink);padding:2px 12px;font-weight:800;font-size:15px;background:var(--yellow)}
+.proj .btn{margin-top:auto;align-self:flex-start}
+.stack{margin-top:40px;border:var(--border);background:var(--ink);color:var(--paper);padding:22px 26px;box-shadow:var(--shadow)}
+.stack b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--yellow);margin-right:12px}
+
+/* SKILLS */
+#skills{background:var(--green)}
+.skillcols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.skillcols h3{font-size:30px;margin-bottom:18px}
+.wall{display:flex;flex-wrap:wrap;gap:12px}
+.wall span{font-weight:800;background:var(--paper);border:var(--border);padding:8px 18px;box-shadow:4px 4px 0 var(--ink)}
+.wall.soft span{background:var(--yellow)}
+
+/* CONTACT */
+#contact{background:var(--yellow);border-bottom:0}
+#contact h2{font-size:clamp(48px,9vw,120px);max-width:12ch;margin-bottom:24px}
+#contact p{font-size:22px;font-weight:600;margin-bottom:32px;max-width:36ch}
+footer{background:var(--ink);color:var(--yellow);padding:22px 0;font-weight:800}
+
+@media (max-width:860px){
+  .hero .wrap,.about,.skillcols{grid-template-columns:1fr}
+  .photos{max-width:360px;margin-left:14px;padding-bottom:128px;--upper-card-bottom:112px}
+  .photos .second{left:-14px}
+  .photos .project-location{right:0}
+  .job{grid-template-columns:1fr}
+  .job .yr{padding:12px 18px;font-size:22px}
+  .grid{grid-template-columns:1fr}
+  section{padding:56px 0}
+  body{font-size:17px}
+}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800">
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300" id="sidebar">
-        <div class="p-6">
-            <div class="text-center mb-8">
-                <!-- Profile Photo in Sidebar -->
-                <div class="profile-photo-sidebar">
-                    <img src="foto-diri-semeru-1.jpeg" alt="Radhyka Galih Pranata" class="profile-photo-sidebar">
-                    <!-- Fallback emoji jika foto belum ada -->
-                </div>
-                <h2 class="font-bold text-lg text-slate-800">Radhyka Galih Pranata</h2>
-                <p class="text-sm text-slate-600">GIS Specialist</p>
-            </div>
-            
-            <ul class="space-y-2">
-                <li><a href="#home" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="home">🏠 <span class="ml-3">Beranda</span></a></li>
-                <li><a href="#about" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="about">👨‍💻 <span class="ml-3">Tentang Saya</span></a></li>
-                <li><a href="#experience" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="experience">💼 <span class="ml-3">Pengalaman</span></a></li>
-                <li><a href="#education" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="education">🎓 <span class="ml-3">Pendidikan</span></a></li>
-                <li><a href="#organization" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="organization">🤝 <span class="ml-3">Organisasi</span></a></li>
-                <li><a href="#certifications" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="certifications">📜 <span class="ml-3">Sertifikasi</span></a></li>
-                <li><a href="#projects" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="projects">🚀 <span class="ml-3">Proyek</span></a></li>
-                <li><a href="#skills" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="skills">⚙️ <span class="ml-3">Keahlian</span></a></li>
-                <li><a href="#contact" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-100 transition-colors" data-section="contact">📬 <span class="ml-3">Kontak</span></a></li>
-            </ul>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#home">Radhyka</a>
+    <ul>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#experience">Pengalaman</a></li>
+      <li><a href="#background">Latar belakang</a></li>
+      <li><a href="#projects">Proyek</a></li>
+      <li><a href="#skills">Keahlian</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Data spasial <span>jadi keputusan.</span></h1>
+      <p class="lead">Radhyka Galih Pranata. GIS Specialist, Map Analyst, dan Drone Pilot.</p>
+      <div class="btns">
+        <a class="btn dark" href="#projects">Lihat proyek</a>
+        <a class="btn" href="mailto:radikagalih27@gmail.com">Kirim email</a>
+        <a class="btn" href="https://linkedin.com/in/radhyka-galih-pranata-b78249209">LinkedIn</a>
+      </div>
+    </div>
+    <div class="photos">
+      <figure class="photo main">
+        <img src="baju-merah-2.jpeg" alt="Radhyka Galih Pranata berseragam merah di lahan terbuka">
+        <figcaption>Lapangan dulu, peta kemudian.</figcaption>
+      </figure>
+      <figure class="photo second">
+        <img src="baju-abu.jpeg" alt="Radhyka Galih Pranata di hamparan rumput kering saat survei">
+        <figcaption>Survei lapangan.</figcaption>
+      </figure>
+      <figure class="photo project-photo project-location">
+        <img src="project-1.png" width="2560" height="1524" alt="Aplikasi Cek Lokasi Foto menampilkan titik GPS dan dokumentasi lapangan di peta">
+        <figcaption>Cek Lokasi Foto</figcaption>
+      </figure>
+      <figure class="photo project-photo project-drone">
+        <img src="project-2.png" width="2560" height="1600" alt="Aplikasi Drone STA menampilkan video Saluran Primer Wanam dengan label STA dan minimap">
+        <figcaption>Drone Station</figcaption>
+      </figure>
+      <figure class="photo project-photo project-trail">
+        <img src="project-3.png" width="2558" height="1520" alt="TopoTrail menampilkan jalur pendakian di peta dan grafik profil elevasi">
+        <figcaption>TopoTrail</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div>
+    <span>GIS Analysis</span><span>Drone Mapping</span><span>Remote Sensing</span><span>WebGIS</span><span>Spatial Analysis</span><span>EUDR Monitoring</span>
+    <span>GIS Analysis</span><span>Drone Mapping</span><span>Remote Sensing</span><span>WebGIS</span><span>Spatial Analysis</span><span>EUDR Monitoring</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="head"><h2>Tentang saya</h2></div>
+    <div class="about">
+      <div>
+        <p>Saya lulusan S1 Geografi Universitas Muhammadiyah Surakarta (2023). Pekerjaan saya berpusat pada GIS, pemetaan drone, dan analisis spasial, untuk pengambilan keputusan dan monitoring keberlanjutan.</p>
+        <blockquote>Mengubah data spasial menjadi solusi nyata.</blockquote>
+      </div>
+      <div class="stats">
+        <div class="stat">GIS Analysis</div>
+        <div class="stat">Drone Mapping</div>
+        <div class="stat">Remote Sensing</div>
+        <div class="stat">Spatial Tech</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Pengalaman</h2></div>
+
+    <article class="job">
+      <div class="yr">2024 – 2025</div>
+      <div class="body">
+        <h3>Map Analyst</h3><div class="org">Enveritas</div>
+        <ul>
+          <li>Menganalisis area pertanian dengan citra satelit.</li>
+          <li>Mengembangkan machine learning untuk klasifikasi lahan.</li>
+          <li>Memantau deforestasi untuk kepatuhan EUDR.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="yr">2023</div>
+      <div class="body">
+        <h3>Koordinator Lapangan</h3><div class="org">PT. Jasa Prima Logistik Bulog</div>
+        <ul>
+          <li>Mengatur distribusi logistik.</li>
+          <li>Merancang rute dan transportasi.</li>
+          <li>Menjaga rantai pasok tetap efisien.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="yr">2023</div>
+      <div class="body">
+        <h3>Operator GIS</h3><div class="org">BNPB</div>
+        <ul>
+          <li>Mendukung penyusunan rencana kontinjensi bencana.</li>
+          <li>Memetakan rute evakuasi darurat.</li>
+          <li>Mendigitalkan data spasial untuk mitigasi.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="yr">2022 – 2023</div>
+      <div class="body">
+        <h3>Pilot Drone</h3><div class="org">CV. Djsamerlang Consultant</div>
+        <ul>
+          <li>Memetakan area dengan UAV.</li>
+          <li>Mengolah data drone untuk analisis spasial.</li>
+          <li>Mendukung proyek lapangan berbasis geospasial.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap">
+    <div class="head"><h2>Latar belakang</h2></div>
+    <div class="trio">
+      <div class="card c-pink">
+        <h3>Pendidikan</h3>
+        <small>2019 – 2023</small>
+        <p><b>S1 Geografi</b><br>Universitas Muhammadiyah Surakarta</p>
+      </div>
+      <div class="card c-green">
+        <h3>Organisasi</h3>
+        <small>2019 – 2023</small>
+        <p><b>KMPA Giri Bahama</b>, Fakultas Geografi</p>
+        <ul><li>Ekspedisi gunung</li><li>Speleologi dan pemetaan gua</li><li>Pelatihan navigasi dan survival</li></ul>
+      </div>
+      <div class="card c-yellow">
+        <h3>Sertifikasi BNSP</h3>
+        <ul class="certs">
+          <li>Operator Utama GIS<i>2022</i></li>
+          <li>Akuisisi &amp; Pemrosesan Data UAV<i>2022</i></li>
+          <li>GIS untuk Perencanaan Spasial<i>2022</i></li>
+          <li>Pemetaan Drone Dasar<i>2020</i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Proyek WebGIS</h2><span class="tag">Bisa dicoba langsung</span></div>
+    <div class="grid">
+
+      <article class="card proj">
+        <h3>WebGIS Gunung Pulau Jawa</h3>
+        <p>Peta interaktif gunung-gunung di Pulau Jawa, lengkap dengan ketinggian, lokasi, dan karakteristik geografis.</p>
+        <div class="chips"><span class="chip">Interactive Map</span><span class="chip">Data Visualization</span><span class="chip">Geospatial</span></div>
+        <a class="btn" href="https://radika27.github.io/Webgis-gunung-pulau-jawa/">Buka proyek</a>
+      </article>
+
+      <article class="card proj">
+        <h3>TopoTrail</h3>
+        <p>Analisis spasial interaktif untuk visualisasi data, profil kelerengan, dan mitigasi risiko insiden pendakian.</p>
+        <div class="chips"><span class="chip">Elevation Model</span><span class="chip">KML Processing</span><span class="chip">Risk Assessment</span><span class="chip">AMS Insight</span></div>
+        <a class="btn" href="https://radika27.github.io/TopoTrail/">Buka proyek</a>
+      </article>
+
+      <article class="card proj">
+        <h3>Point GIS Management</h3>
+        <p>Manajemen titik koordinat GIS berbasis web: input, edit, dan visualisasi data spasial.</p>
+        <div class="chips"><span class="chip">Point Data</span><span class="chip">Data Management</span><span class="chip">Coordinate System</span></div>
+        <a class="btn" href="https://radika27.github.io/PointGIS/">Buka proyek</a>
+      </article>
+
+      <article class="card proj">
+        <h3>WebGIS Platform</h3>
+        <p>Platform WebGIS dengan beragam fitur analisis spasial, pemetaan interaktif, dan visualisasi data geospasial.</p>
+        <div class="chips"><span class="chip">Web Platform</span><span class="chip">Multi-tools</span><span class="chip">Spatial Analysis</span></div>
+        <a class="btn" href="https://radika27.github.io/Webgis/">Buka proyek</a>
+      </article>
+
+    </div>
+    <div class="stack"><b>Dibangun dengan</b>Leaflet.js, OpenStreetMap, Chart.js, JavaScript, CSS3, desain responsif</div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Keahlian</h2></div>
+    <div class="skillcols">
+      <div>
+        <h3>Teknis</h3>
+        <div class="wall">
+          <span>GIS Analysis</span><span>UAV Drone Pilot</span><span>Remote Sensing</span><span>Spatial Analysis</span>
+          <span>ArcGIS</span><span>QGIS</span><span>AutoCAD</span><span>Global Mapper</span>
         </div>
-    </nav>
+      </div>
+      <div>
+        <h3>Non-teknis</h3>
+        <div class="wall soft">
+          <span>Leadership</span><span>Teamwork</span><span>Problem Solving</span><span>Adaptasi Lapangan</span>
+          <span>Data Analysis</span><span>Project Management</span><span>Communication</span><span>Quick Learning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Mobile Menu Button -->
-    <button class="lg:hidden fixed top-4 left-4 z-50 bg-white p-2 rounded-lg shadow-lg" id="menuToggle">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-    </button>
+<section id="contact">
+  <div class="wrap">
+    <h2>Mari bikin peta yang berguna.</h2>
+    <p>Pemetaan, analisis spasial, atau teknologi drone: ceritakan kebutuhan proyek Anda.</p>
+    <div class="btns">
+      <a class="btn dark" href="mailto:radikagalih27@gmail.com">radikagalih27@gmail.com</a>
+      <!-- Nomor WhatsApp: ganti angka setelah phone= (format 62xxxxxxxxxx, tanpa + dan spasi) -->
+      <a class="btn" href="https://api.whatsapp.com/send?phone=6282132129792&text=Halo%20Radhyka%2C%20saya%20tertarik%20membahas%20kerja%20sama%20di%20bidang%20GIS%20dan%20pemetaan">Chat WhatsApp</a>
+      <a class="btn" href="https://linkedin.com/in/radhyka-galih-pranata-b78249209">LinkedIn</a>
+      <a class="btn" href="https://github.com/radika27">GitHub</a>
+    </div>
+  </div>
+</section>
 
-    <!-- Main Content -->
-    <main class="lg:ml-64 min-h-screen">
-        <!-- Home Section -->
-        <section id="home" class="section min-h-screen gradient-bg grid-pattern flex items-center justify-center relative overflow-hidden">
-            <div class="absolute top-20 right-20 drone-float text-6xl opacity-30">🚁</div>
-            <div class="absolute bottom-20 left-20 map-pulse text-4xl opacity-40">🗺️</div>
-            <div class="absolute top-1/2 left-10 text-3xl opacity-20">📡</div>
-            
-            <div class="text-center text-white z-10 px-6">
-                <div class="mb-8">
-                    <!-- Main Profile Photo -->
-                    <div class="mb-8">
-                    <div class="w-32 h-32 mx-auto mb-6 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-6xl">
-                        🌍
-                    </div>
-                    <h1 class="text-5xl lg:text-6xl font-bold mb-4">Radhyka Galih Pranata</h1>
-                    <p class="text-xl lg:text-2xl mb-8 opacity-90">GIS Specialist | Map Analyst | Drone Pilot</p>
-                </div>
-                
-                <div class="flex flex-wrap justify-center gap-4 mb-12">
-                    <a href="mailto:radikagalih27@gmail.com" class="bg-white/20 backdrop-blur-sm hover:bg-white/30 px-6 py-3 rounded-full transition-all duration-300 flex items-center">
-                        📧 <span class="ml-2">Email</span>
-                    </a>
-                    <a href="https://api.whatsapp.com/send?phone=.&text=%F0%9F%8C%8DHallo%20saya%20tertarik%20untuk%20membahas%20kerja%20sama%20dengan%20Anda%20di%20bidang%20GIS%20dan%20pemetaan" class="bg-white/20 backdrop-blur-sm hover:bg-white/30 px-6 py-3 rounded-full transition-all duration-300 flex items-center">
-                        💬 <span class="ml-2">WhatsApp</span>
-                    </a>
-                    <a href="https://linkedin.com/in/radhyka-galih-pranata-b78249209" class="bg-white/20 backdrop-blur-sm hover:bg-white/30 px-6 py-3 rounded-full transition-all duration-300 flex items-center">
-                        🔗 <span class="ml-2">LinkedIn</span>
-                    </a>
-                </div>
-                
-                <div class="animate-bounce">
-                    <svg class="w-8 h-8 mx-auto text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                    </svg>
-                </div>
-            </div>
-        </section>
+<footer><div class="wrap">Radhyka Galih Pranata, Surakarta</div></footer>
 
-        <!-- About Section -->
-        <section id="about" class="section py-20 px-6 bg-white relative overflow-hidden">
-            <!-- Background Photo -->
-            <div class="about-background">
-                <img src="images/background-about.jpg" alt="Background" class="background-img">
-            </div>
-            
-            <div class="max-w-4xl mx-auto relative z-10">
-                <h2 class="text-4xl font-bold text-center mb-12 text-slate-800">👨‍💻 Tentang Saya</h2>
-                
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <p class="text-lg leading-relaxed text-slate-600 mb-6">
-                            Berpengalaman dalam Sistem Informasi Geografis (GIS) 🛰️, pemetaan drone 🚁, dan analisis spasial 📊. Lulusan S1 Geografi Universitas Muhammadiyah Surakarta (2023). Berfokus pada pemanfaatan data spasial untuk pengambilan keputusan, monitoring keberlanjutan 🌱, dan pengembangan teknologi pemetaan modern.
-                        </p>
-                        
-                        <div class="grid grid-cols-2 gap-4 mt-8">
-                            <div class="text-center p-4 bg-slate-50 rounded-lg">
-                                <div class="text-3xl mb-2">🛰️</div>
-                                <p class="font-semibold">GIS Analysis</p>
-                            </div>
-                            <div class="text-center p-4 bg-slate-50 rounded-lg">
-                                <div class="text-3xl mb-2">🚁</div>
-                                <p class="font-semibold">Drone Mapping</p>
-                            </div>
-                            <div class="text-center p-4 bg-slate-50 rounded-lg">
-                                <div class="text-3xl mb-2">📡</div>
-                                <p class="font-semibold">Remote Sensing</p>
-                            </div>
-                            <div class="text-center p-4 bg-slate-50 rounded-lg">
-                                <div class="text-3xl mb-2">💻</div>
-                                <p class="font-semibold">Spatial Tech</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-              <div class="text-center">
-                        <!-- About Section Photo -->
-                      <div class="profile-photo-about">
-                            <img src="foto-diri-ngawi-4.jpeg" alt="Radhyka Galih Pranata" class="profile-photo-about">
-                            </div>
-                        <p class="text-slate-600 italic mt-6">"Mengubah data spasial menjadi solusi nyata"</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<script>
+(function(){
+  const box = document.querySelector('.photos');
+  const photos = Array.from(box.querySelectorAll('.photo')).reverse();
+  const range = 64;
+  let activePhoto = null;
 
-        <!-- Experience Section -->
-        <section id="experience" class="section py-20 px-6 bg-slate-50">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold text-center mb-12 text-slate-800">💼 Pengalaman</h2>
-                
-                <div class="space-y-8">
-                    <div class="card-hover bg-white p-8 rounded-xl shadow-lg">
-                        <div class="flex items-start gap-6">
-                            <div class="text-4xl">🛰️</div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-slate-800 mb-2">Map Analyst – Enveritas</h3>
-                                <p class="text-teal-600 font-semibold mb-4">2024 – 2025</p>
-                                <ul class="space-y-2 text-slate-600">
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Analisis area pertanian menggunakan citra satelit 🌾🛰️</li>
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Pengembangan machine learning untuk klasifikasi lahan 🤖</li>
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Monitoring deforestasi untuk kepatuhan EUDR 🌳</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+  function selectPhoto(photo) {
+    if (photo === activePhoto) return;
+    activePhoto?.classList.remove('is-active');
+    activePhoto = photo;
+    activePhoto?.classList.add('is-active');
+    box.classList.toggle('near', Boolean(activePhoto));
+  }
 
-                    <div class="card-hover bg-white p-8 rounded-xl shadow-lg">
-                        <div class="flex items-start gap-6">
-                            <div class="text-4xl">🚚</div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-slate-800 mb-2">Koordinator Lapangan – PT. Jasa Prima Logistik Bulog</h3>
-                                <p class="text-teal-600 font-semibold mb-4">2023</p>
-                                <ul class="space-y-2 text-slate-600">
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Mengatur distribusi logistik 🚚</li>
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Merancang rute & transportasi 📍</li>
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Memastikan rantai pasok efisien ⚡</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+  document.addEventListener('pointermove', function(event) {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = box.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const preferredPhoto = event.target.closest('.photos .photo') || activePhoto;
+    let closestPhoto = null;
+    let closestDistance = range;
 
-                    <div class="card-hover bg-white p-8 rounded-xl shadow-lg">
-                        <div class="flex items-start gap-6">
-                            <div class="text-4xl">🌋</div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-slate-800 mb-2">Operator GIS – BNPB</h3>
-                                <p class="text-teal-600 font-semibold mb-4">2023</p>
-                                <ul class="space-y-2 text-slate-600">
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Mendukung penyusunan rencana kontinjensi bencana 🌋</li>
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Pemetaan rute evakuasi darurat 🚨</li>
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Digitalisasi data spasial untuk mitigasi 📊</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+    // Pakai posisi sebelum animasi agar kartu tetap stabil saat bergerak.
+    for (const photo of photos) {
+      const left = photo.offsetLeft;
+      const top = photo.offsetTop;
+      const dx = Math.max(left - x, x - left - photo.offsetWidth, 0);
+      const dy = Math.max(top - y, y - top - photo.offsetHeight, 0);
+      const distance = Math.hypot(dx, dy);
 
-                    <div class="card-hover bg-white p-8 rounded-xl shadow-lg">
-                        <div class="flex items-start gap-6">
-                            <div class="text-4xl">🚁</div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-slate-800 mb-2">Pilot Drone – CV. Djsamerlang Consultant</h3>
-                                <p class="text-teal-600 font-semibold mb-4">2022 – 2023</p>
-                                <ul class="space-y-2 text-slate-600">
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Pemetaan area dengan UAV 🚁</li>
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Pengolahan data drone untuk analisis spasial 🗺️</li>
-                                    <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Mendukung proyek lapangan berbasis geospasial 🔍</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+      if (distance < closestDistance || (distance === closestDistance && photo === preferredPhoto)) {
+        closestPhoto = photo;
+        closestDistance = distance;
+      }
+    }
+    selectPhoto(closestPhoto);
+  });
 
-        <!-- Education Section -->
-        <section id="education" class="section py-20 px-6 bg-white">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-4xl font-bold text-center mb-12 text-slate-800">🎓 Pendidikan</h2>
-                
-                <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-8 rounded-xl shadow-lg text-center">
-                    <div class="text-6xl mb-6">🌍</div>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Universitas Muhammadiyah Surakarta</h3>
-                    <p class="text-teal-600 font-semibold mb-2">S1 Geografi</p>
-                    <p class="text-slate-600">2019 – 2023</p>
-                </div>
-            </div>
-        </section>
+  document.documentElement.addEventListener('pointerleave', function(event) {
+    if (event.pointerType === 'mouse') selectPhoto(null);
+  });
 
-        <!-- Organization Section -->
-        <section id="organization" class="section py-20 px-6 bg-slate-50">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-4xl font-bold text-center mb-12 text-slate-800">🤝 Organisasi</h2>
-                
-                <div class="card-hover bg-white p-8 rounded-xl shadow-lg">
-                    <div class="flex items-start gap-6">
-                        <div class="text-4xl">⛰️</div>
-                        <div class="flex-1">
-                            <h3 class="text-2xl font-bold text-slate-800 mb-2">KMPA Giri Bahama – Fakultas Geografi</h3>
-                            <p class="text-teal-600 font-semibold mb-4">2019–2023</p>
-                            <ul class="space-y-2 text-slate-600">
-                                <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Kegiatan ekspedisi gunung ⛰️</li>
-                                <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Speleologi & pemetaan gua 🕳️</li>
-                                <li class="flex items-center"><span class="text-green-500 mr-2">🔹</span> Pelatihan navigasi & survival 🧭</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  box.addEventListener('click', function(event) {
+    if (!window.matchMedia('(hover:none)').matches) return;
+    const photo = event.target.closest('.photo');
+    if (photo) selectPhoto(photo === activePhoto ? null : photo);
+  });
+})();
+</script>
 
-        <!-- Certifications Section -->
-        <section id="certifications" class="section py-20 px-6 bg-white">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold text-center mb-12 text-slate-800">📜 Sertifikasi</h2>
-                
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-6 rounded-xl shadow-lg text-center">
-                        <div class="text-4xl mb-4">🛰️</div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-2">Operator Utama GIS</h3>
-                        <p class="text-teal-600 font-semibold">2022</p>
-                    </div>
-                    
-                    <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-6 rounded-xl shadow-lg text-center">
-                        <div class="text-4xl mb-4">🚁</div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-2">Akuisisi & Pemrosesan Data UAV</h3>
-                        <p class="text-teal-600 font-semibold">2022</p>
-                    </div>
-                    
-                    <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-6 rounded-xl shadow-lg text-center">
-                        <div class="text-4xl mb-4">🌐</div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-2">GIS untuk Perencanaan Spasial</h3>
-                        <p class="text-teal-600 font-semibold">2022</p>
-                    </div>
-                    
-                    <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-6 rounded-xl shadow-lg text-center">
-                        <div class="text-4xl mb-4">🗺️</div>
-                        <h3 class="text-xl font-bold text-slate-800 mb-2">Pemetaan Drone Dasar</h3>
-                        <p class="text-teal-600 font-semibold">2020</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section py-20 px-6 bg-white">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold text-center mb-12 text-slate-800">🚀 Proyek WebGIS</h2>
-                
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-8 rounded-xl shadow-lg">
-                        <div class="text-center mb-6">
-                            <div class="text-6xl mb-4">⛰️</div>
-                            <h3 class="text-2xl font-bold text-slate-800 mb-2">WebGIS Gunung Pulau Jawa</h3>
-                            <p class="text-slate-600 mb-4">Pemetaan interaktif gunung-gunung di Pulau Jawa dengan informasi detail ketinggian, lokasi, dan karakteristik geografis</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm">🗺️ Interactive Map</span>
-                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">📊 Data Visualization</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">🌍 Geospatial</span>
-                        </div>
-                        <a href="https://radika27.github.io/Webgis-gunung-pulau-jawa/" target="_blank" class="w-full bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg transition-colors flex items-center justify-center">
-                            🔗 <span class="ml-2">Lihat Proyek</span>
-                        </a>
-                    </div>
-
-                    <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-8 rounded-xl shadow-lg">
-                        <div class="text-center mb-6">
-                            <div class="text-6xl mb-4">📈</div>
-                            <h3 class="text-2xl font-bold text-slate-800 mb-2">TopoTrail</h3>
-                            <p class="text-slate-600 mb-4">Platform analisis spasial interaktif untuk visualisasi data, profil kelerengan, dan mitigasi risiko insiden pendakian.</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                                <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm">📊 Elevation Model</span>
-                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">🗂️ KML Processing</span>
-                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">⚠️ Risk Assessment</span>
-                                <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">🏥 AMS Insight</span>
-                        </div>
-                        <a href="https://radika27.github.io/TopoTrail/" target="_blank" class="w-full bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg transition-colors flex items-center justify-center">
-                            🔗 <span class="ml-2">Lihat Proyek</span>
-                        </a>
-                    </div>
-
-                    <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-8 rounded-xl shadow-lg">
-                        <div class="text-center mb-6">
-                            <div class="text-6xl mb-4">📍</div>
-                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Point GIS Management</h3>
-                            <p class="text-slate-600 mb-4">Sistem manajemen titik koordinat GIS dengan fitur input, edit, dan visualisasi data spasial berbasis web</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm">📍 Point Data</span>
-                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">✏️ Data Management</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">🎯 Coordinate System</span>
-                        </div>
-                        <a href="https://radika27.github.io/PointGIS/" target="_blank" class="w-full bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg transition-colors flex items-center justify-center">
-                            🔗 <span class="ml-2">Lihat Proyek</span>
-                        </a>
-                    </div>
-
-                    <div class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-8 rounded-xl shadow-lg">
-                        <div class="text-center mb-6">
-                            <div class="text-6xl mb-4">🌐</div>
-                            <h3 class="text-2xl font-bold text-slate-800 mb-2">WebGIS Platform</h3>
-                            <p class="text-slate-600 mb-4">Platform WebGIS komprehensif dengan berbagai fitur analisis spasial, pemetaan interaktif, dan visualisasi data geospasial</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm">🌐 Web Platform</span>
-                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">🔧 Multi-tools</span>
-                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">📊 Spatial Analysis</span>
-                        </div>
-                        <a href="https://radika27.github.io/Webgis/" target="_blank" class="w-full bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg transition-colors flex items-center justify-center">
-                            🔗 <span class="ml-2">Lihat Proyek</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="text-center mt-12">
-                    <div class="bg-gradient-to-r from-teal-500 to-green-500 p-8 rounded-xl text-white">
-                        <h3 class="text-2xl font-bold mb-4">🛠️ Teknologi yang Digunakan</h3>
-                        <div class="flex flex-wrap justify-center gap-4">
-                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">🗺️ Leaflet.js</span>
-                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">🌐 OpenStreetMap</span>
-                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">📊 Chart.js</span>
-                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">💻 JavaScript</span>
-                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">🎨 CSS3</span>
-                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">📱 Responsive Design</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="section py-20 px-6 bg-slate-50">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-bold text-center mb-12 text-slate-800">⚙️ Keahlian</h2>
-                
-                <div class="grid lg:grid-cols-2 gap-8">
-                    <div class="bg-gradient-to-r from-teal-500 to-green-500 p-8 rounded-xl text-white">
-                        <h3 class="text-2xl font-bold mb-6 text-center">💻 Keahlian Teknis</h3>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🛰️</div>
-                                <span class="text-sm font-medium">GIS Analysis</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🚁</div>
-                                <span class="text-sm font-medium">UAV Drone Pilot</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">📡</div>
-                                <span class="text-sm font-medium">Remote Sensing</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🗺️</div>
-                                <span class="text-sm font-medium">Spatial Analysis</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">💻</div>
-                                <span class="text-sm font-medium">ArcGIS</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🌐</div>
-                                <span class="text-sm font-medium">QGIS</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">📐</div>
-                                <span class="text-sm font-medium">AutoCAD</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🌍</div>
-                                <span class="text-sm font-medium">GlobalMapper</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-gradient-to-r from-blue-500 to-teal-500 p-8 rounded-xl text-white">
-                        <h3 class="text-2xl font-bold mb-6 text-center">🤝 Keahlian Non-Teknis</h3>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">👨‍✈️</div>
-                                <span class="text-sm font-medium">Leadership</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🤝</div>
-                                <span class="text-sm font-medium">Teamwork</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">💡</div>
-                                <span class="text-sm font-medium">Problem Solving</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🏞️</div>
-                                <span class="text-sm font-medium">Adaptasi Lapangan</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">📊</div>
-                                <span class="text-sm font-medium">Data Analysis</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🎯</div>
-                                <span class="text-sm font-medium">Project Management</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">🗣️</div>
-                                <span class="text-sm font-medium">Communication</span>
-                            </div>
-                            <div class="bg-white/20 backdrop-blur-sm px-4 py-3 rounded-lg text-center">
-                                <div class="text-2xl mb-2">⚡</div>
-                                <span class="text-sm font-medium">Quick Learning</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section py-20 px-6 bg-white">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-4xl font-bold mb-12 text-slate-800">📬 Kontak</h2>
-                
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                    <a href="mailto:radikagalih27@gmail.com" class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-6 rounded-xl shadow-lg block">
-                        <div class="text-4xl mb-4">📧</div>
-                        <h3 class="font-bold text-slate-800 mb-2">Email</h3>
-                        <p class="text-sm text-slate-600">radikagalih27@gmail.com</p>
-                    </a>
-                    
-                    <a href="https://api.whatsapp.com/send?phone=.&text=%F0%9F%8C%8DHallo%20saya%20tertarik%20untuk%20membahas%20kerja%20sama%20dengan%20Anda%20di%20bidang%20GIS%20dan%20pemetaan" class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-6 rounded-xl shadow-lg block">
-                        <div class="text-4xl mb-4">💬</div>
-                        <h3 class="font-bold text-slate-800 mb-2">WhatsApp</h3>
-                        <p class="text-sm text-slate-600">Chat Langsung</p>
-                    </a>
-                    
-                    <a href="https://linkedin.com/in/radhyka-galih-pranata-b78249209" class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-6 rounded-xl shadow-lg block">
-                        <div class="text-4xl mb-4">🔗</div>
-                        <h3 class="font-bold text-slate-800 mb-2">LinkedIn</h3>
-                        <p class="text-sm text-slate-600">LinkedIn Profile</p>
-                    </a>
-                    
-                    <a href="https://github.com/radika27" class="card-hover bg-gradient-to-br from-teal-50 to-green-50 p-6 rounded-xl shadow-lg block">
-                        <div class="text-4xl mb-4">💻</div>
-                        <h3 class="font-bold text-slate-800 mb-2">GitHub</h3>
-                        <p class="text-sm text-slate-600">github.com/radika27</p>
-                    </a>
-                </div>
-                
-                <div class="gradient-bg p-8 rounded-xl text-white">
-                    <h3 class="text-2xl font-bold mb-4">Mari Berkolaborasi dalam Proyek GIS 🚀🌍</h3>
-                    <p class="text-lg mb-6">Siap membantu proyek pemetaan, analisis spasial, dan teknologi drone Anda</p>
-                    <a href="mailto:radikagalih27@gmail.com" class="bg-white text-teal-600 px-8 py-3 rounded-full font-semibold hover:bg-slate-100 transition-colors inline-flex items-center">
-                        📧 <span class="ml-2">Hubungi Sekarang</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        // Mobile menu toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const sidebar = document.getElementById('sidebar');
-        
-        menuToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('-translate-x-full');
-        });
-
-        // Smooth scrolling and active navigation
-        const navLinks = document.querySelectorAll('.nav-link');
-        const sections = document.querySelectorAll('.section');
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('data-section');
-                const targetSection = document.getElementById(targetId);
-                
-                targetSection.scrollIntoView({
-                    behavior: 'smooth'
-                });
-                
-                // Close mobile menu
-                sidebar.classList.add('-translate-x-full');
-                
-                // Update active nav
-                navLinks.forEach(nl => nl.classList.remove('nav-active'));
-                link.classList.add('nav-active');
-            });
-        });
-
-        // Update active navigation on scroll
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - 200)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('nav-active');
-                if (link.getAttribute('data-section') === current) {
-                    link.classList.add('nav-active');
-                }
-            });
-        });
-
-        // Initialize first nav item as active
-        navLinks[0].classList.add('nav-active');
-    </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9712ba94d744b29b',t:'MTc1NTUzMzkyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
-
-
-
