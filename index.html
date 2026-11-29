@@ -8,159 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
-<style>
-/* ===== UBAH WARNA & FONT DI SINI SAJA ===== */
-:root{
-  --yellow:#FFE600;   /* warna utama (khas Vox) */
-  --ink:#000;         /* hitam untuk teks & garis */
-  --paper:#fff;
-  --pink:#FF6FB5;
-  --cyan:#4DE0FF;
-  --green:#8CFF7A;
-  --border:4px solid var(--ink);
-  --shadow:8px 8px 0 var(--ink);
-  --display:'Archivo Black','Arial Black',Impact,sans-serif;
-  --body:'Archivo','Helvetica Neue',Arial,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper)}
-img{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;letter-spacing:-.02em}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:20;background:var(--yellow);border-bottom:var(--border)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.logo{font-family:var(--display);font-size:22px;text-decoration:none;background:var(--ink);color:var(--yellow);padding:4px 12px}
-nav ul{display:flex;gap:4px;list-style:none;overflow-x:auto;scrollbar-width:none}
-nav ul a{display:block;padding:6px 12px;font-weight:800;text-decoration:none;white-space:nowrap}
-nav ul a:hover{background:var(--ink);color:var(--yellow)}
-
-/* HERO */
-.hero{background:var(--yellow);border-bottom:var(--border);padding:56px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}
-.hero h1{font-size:clamp(46px,8vw,104px)}
-@media (width > 860px){.hero h1{text-box:trim-start cap alphabetic}}
-.hero h1 span{display:inline-block;background:var(--ink);color:var(--yellow);padding:0 .15em;margin-top:.1em}
-.hero p.lead{font-size:22px;font-weight:600;max-width:30ch;margin:28px 0}
-.btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-block;font-weight:800;text-decoration:none;background:var(--paper);border:var(--border);padding:12px 22px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
-.btn.dark{background:var(--ink);color:var(--yellow)}
-.photo{border:var(--border);box-shadow:var(--shadow);background:var(--pink)}
-.photo img{aspect-ratio:4/5;object-fit:cover;width:100%;border-bottom:var(--border)}
-.photo figcaption{font-family:var(--display);padding:12px 16px;font-size:18px}
-/* Foto profil dan pratinjau proyek bertumpuk di bagian pembuka. */
-.photos{position:relative;padding-bottom:148px;--upper-card-bottom:128px}
-.photos .main{position:relative;z-index:1;width:78%;margin-inline:auto}
-.photos .main img{object-position:center 30%}
-.photos .second{position:absolute;left:-8%;bottom:var(--upper-card-bottom);width:58%;background:var(--cyan);transform:rotate(-4deg);z-index:4;--active-scale:1.22}
-.photos .second img{aspect-ratio:1/1;object-position:center 5%}
-.photos .project-photo{position:absolute;right:1%;bottom:0;width:57%;transform-origin:right center;--active-scale:1.22}
-.photos .project-photo img{aspect-ratio:auto;height:auto}
-.photos .project-location{right:-3%;bottom:var(--upper-card-bottom);background:var(--green);transform:rotate(5deg);z-index:4}
-.photos .project-drone{background:var(--paper);transform:rotate(-4deg);z-index:3}
-.photos .project-trail{left:-6%;right:auto;bottom:4px;width:51%;background:var(--pink);transform:rotate(4deg);transform-origin:left center;z-index:3}
-.photos .second figcaption,.photos .project-photo figcaption{font-size:15px;padding:8px 12px}
-
-/* Kartu bergeser saat kursor mendekat, lalu kartu terdekat tampil di depan. */
-.hero{overflow-x:clip}
-.photo{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
-.photos.near .main{transform:translate(12px,-8px) rotate(5deg) scale(1.025)}
-.photos.near .second{transform:translate(-13px,9px) rotate(-8deg) scale(1.04)}
-.photos.near .project-location{transform:translate(8px,-5px) rotate(8deg)}
-.photos.near .project-drone{transform:translate(9px,8px) rotate(-7deg)}
-.photos.near .project-trail{transform:translate(-8px,6px) rotate(7deg)}
-.photos.near .photo.is-active{z-index:5;transform:translateY(-12px) rotate(0deg) scale(var(--active-scale,1.14));box-shadow:14px 14px 0 var(--ink)}
-@media (prefers-reduced-motion:reduce){.photo{transition:none}}
-
-/* TICKER (satu-satunya animasi otomatis) */
-.ticker{background:var(--ink);color:var(--yellow);overflow:hidden;white-space:nowrap;border-bottom:var(--border)}
-.ticker div{display:inline-block;padding:14px 0;font-family:var(--display);font-size:22px;animation:slide 28s linear infinite}
-.ticker span{margin:0 28px}
-@keyframes slide{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ticker div{animation:none}.btn,.card{transition:none}html{scroll-behavior:auto}}
-
-/* SECTIONS */
-section{padding:80px 0;border-bottom:var(--border)}
-.head{display:flex;align-items:flex-end;gap:20px;margin-bottom:40px;flex-wrap:wrap}
-.head h2{font-size:clamp(40px,6vw,72px)}
-.head .tag{font-weight:800;border:var(--border);padding:2px 12px;background:var(--yellow)}
-
-/* ABOUT */
-#about{background:var(--paper)}
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
-.about p{font-size:22px;max-width:38ch}
-.about blockquote{font-family:var(--display);font-size:clamp(28px,4vw,44px);line-height:1.05;margin-top:32px;padding-left:20px;border-left:12px solid var(--pink)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.stat{border:var(--border);padding:20px;font-family:var(--display);font-size:24px;line-height:1.05;min-height:130px;display:flex;align-items:flex-end}
-.stat:nth-child(1){background:var(--cyan)}.stat:nth-child(2){background:var(--green)}
-.stat:nth-child(3){background:var(--pink)}.stat:nth-child(4){background:var(--yellow)}
-
-/* EXPERIENCE: kronologi, jadi tahun adalah penandanya */
-#experience{background:var(--cyan)}
-.job{display:grid;grid-template-columns:170px 1fr;border:var(--border);background:var(--paper);box-shadow:var(--shadow);margin-bottom:28px}
-.job .yr{background:var(--ink);color:var(--yellow);font-family:var(--display);font-size:28px;line-height:1;padding:22px 18px}
-.job .body{padding:22px 26px}
-.job h3{font-size:28px;margin-bottom:4px}
-.job .org{font-weight:800;margin-bottom:12px}
-.job ul{padding-left:20px}
-.job li{margin-bottom:4px}
-
-/* TRIO */
-#background{background:var(--paper)}
-.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
-.card{border:var(--border);padding:26px;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s}
-.card h3{font-size:28px;margin-bottom:10px}
-.card small{display:block;font-weight:800;margin-bottom:12px}
-.card ul{padding-left:20px}
-.c-pink{background:var(--pink)}.c-green{background:var(--green)}.c-yellow{background:var(--yellow)}
-.certs{list-style:none;padding:0!important}
-.certs li{border-top:3px solid var(--ink);padding:10px 0;font-weight:800}
-.certs li:first-child{border-top:0}
-.certs i{display:block;font-style:normal;font-weight:400}
-
-/* PROJECTS */
-#projects{background:var(--pink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
-.proj{background:var(--paper);display:flex;flex-direction:column}
-.proj:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
-.proj p{margin-bottom:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chip{border:3px solid var(--ink);padding:2px 12px;font-weight:800;font-size:15px;background:var(--yellow)}
-.proj .btn{margin-top:auto;align-self:flex-start}
-.stack{margin-top:40px;border:var(--border);background:var(--ink);color:var(--paper);padding:22px 26px;box-shadow:var(--shadow)}
-.stack b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--yellow);margin-right:12px}
-
-/* SKILLS */
-#skills{background:var(--green)}
-.skillcols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.skillcols h3{font-size:30px;margin-bottom:18px}
-.wall{display:flex;flex-wrap:wrap;gap:12px}
-.wall span{font-weight:800;background:var(--paper);border:var(--border);padding:8px 18px;box-shadow:4px 4px 0 var(--ink)}
-.wall.soft span{background:var(--yellow)}
-
-/* CONTACT */
-#contact{background:var(--yellow);border-bottom:0}
-#contact h2{font-size:clamp(48px,9vw,120px);max-width:12ch;margin-bottom:24px}
-#contact p{font-size:22px;font-weight:600;margin-bottom:32px;max-width:36ch}
-footer{background:var(--ink);color:var(--yellow);padding:22px 0;font-weight:800}
-
-@media (max-width:860px){
-  .hero .wrap,.about,.skillcols{grid-template-columns:1fr}
-  .photos{max-width:360px;margin-left:14px;padding-bottom:128px;--upper-card-bottom:112px}
-  .photos .second{left:-14px}
-  .photos .project-location{right:0}
-  .job{grid-template-columns:1fr}
-  .job .yr{padding:12px 18px;font-size:22px}
-  .grid{grid-template-columns:1fr}
-  section{padding:56px 0}
-  body{font-size:17px}
-}
-</style>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -197,6 +45,10 @@ footer{background:var(--ink);color:var(--yellow);padding:22px 0;font-weight:800}
       <figure class="photo second">
         <img src="baju-abu.jpeg" alt="Radhyka Galih Pranata di hamparan rumput kering saat survei">
         <figcaption>Survei lapangan.</figcaption>
+      </figure>
+      <figure class="photo ngawi">
+        <img src="foto-diri-ngawi-4.jpeg" width="1912" height="2084" alt="Radhyka Galih Pranata memegang pengendali drone di tepi saluran irigasi di Ngawi">
+        <figcaption>Survei Ngawi</figcaption>
       </figure>
       <figure class="photo project-photo project-location">
         <img src="project-1.png" width="2560" height="1524" alt="Aplikasi Cek Lokasi Foto menampilkan titik GPS dan dokumentasi lapangan di peta">
