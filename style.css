@@ -23,7 +23,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;letter-spaci
 /* NAV */
 nav{position:sticky;top:0;z-index:20;background:var(--yellow);border-bottom:var(--border)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.logo{font-family:var(--display);font-size:22px;text-decoration:none;background:var(--ink);color:var(--yellow);padding:4px 12px}
+.logo{flex:none;font-family:var(--display);font-size:19px;line-height:1.2;white-space:nowrap;text-decoration:none;background:var(--pink);color:var(--ink);border:3px solid var(--ink);padding:6px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.logo:hover{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
 nav ul{display:flex;gap:4px;list-style:none;overflow-x:auto;scrollbar-width:none}
 nav ul a{display:block;padding:6px 12px;font-weight:800;text-decoration:none;white-space:nowrap}
 nav ul a:hover{background:var(--ink);color:var(--yellow)}
@@ -156,6 +157,12 @@ section{padding:80px 0;border-bottom:var(--border)}
 #contact p{font-size:22px;font-weight:600;margin-bottom:32px;max-width:36ch}
 footer{background:var(--ink);color:var(--yellow);padding:22px 0;font-weight:800}
 
+/* Layar sempit: nama di baris pertama, menu di baris kedua. */
+@media (max-width:1120px){
+  html{scroll-padding-top:116px}
+  nav .wrap{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;height:auto;padding-block:10px 6px}
+  nav ul{max-width:100%;margin-left:-12px}
+}
 @media (max-width:860px){
   .hero .wrap,.about,.skillcols{grid-template-columns:1fr}
   .photos{max-width:360px;margin-inline:14px;padding-bottom:128px;--upper-card-bottom:112px}
