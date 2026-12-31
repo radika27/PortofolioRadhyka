@@ -1,12 +1,12 @@
 # Radhyka Galih Pranata S.Geo
 
 [![Portfolio](https://img.shields.io/badge/Check_My-Portfolio-008080?style=for-the-badge&logo=googlechrome&logoColor=white)](https://radika27.github.io/PortofolioRadhyka/)
-[![LinkedIn](https://img.shields.io/badge/Connect-LinkedIn-0077B5?style=for-the-badge&logo=linkedin)](www.linkedin.com/in/radhyka-galih-pranata-b78249209)
+[![LinkedIn](https://img.shields.io/badge/Connect-LinkedIn-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/radhyka-galih-pranata-b78249209)
 [![GitHub](https://img.shields.io/badge/Follow-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/radika27)
 
 ### **Geospatial Professional | WebGIS Developer | Drone Pilot**
 
-Halo! Saya **Radhyka Galih**, seorang lulusan Geografi Universitas Muhammadiyah Surakarta (2024) yang berfokus pada integrasi data spasial ke dalam solusi digital. Saya memiliki pengalaman dalam pemetaan drone, analisis GIS, dan pengembangan aplikasi WebGIS interaktif untuk membantu pengambilan keputusan berbasis lokasi.
+Halo! Saya **Radhyka Galih**, seorang lulusan Geografi Universitas Muhammadiyah Surakarta (2023) yang berfokus pada integrasi data spasial ke dalam solusi digital. Saya memiliki pengalaman dalam pemetaan drone, analisis GIS, dan pengembangan aplikasi WebGIS interaktif untuk membantu pengambilan keputusan berbasis lokasi.
 
 ---
 
@@ -31,8 +31,8 @@ Platform informasi komprehensif mengenai gunung-gunung di Pulau Jawa.
 - **Data:** Ketinggian, status aktivitas vulkanik, dan deskripsi geografis unik tiap gunung.
 
 ### 📍 [PointGIS](https://radika27.github.io/PointGIS/)
-**Interactive Point Mapping**
-Peta interaktif yang difokuskan pada manajemen dan visualisasi persebaran data titik secara efektif.
+**Analisis Spasial Data Titik**
+Aplikasi Python untuk mengumpulkan titik lokasi, menganalisis pola sebarannya (Moran’s I, Getis-Ord Gi*, kernel density), dan mencetak layout peta.
 
 ---
 
@@ -50,7 +50,7 @@ Peta interaktif yang difokuskan pada manajemen dan visualisasi persebaran data t
 Saya selalu terbuka untuk kolaborasi dalam proyek geospasial, otomasi data, maupun pengembangan WebGIS.
 
 * **Email:** radikagalih27@gmail.com
-* **WhatsApp:** [082132129732](https://api.whatsapp.com/send/?phone=6282132129792&text=+Hallo!!+saya+tertarik+untuk+membahas+kerja+sama+dengan+Anda+di+bidang+GIS+dan+pemetaan&type=phone_number&app_absent=0)
+* **WhatsApp:** [082132129792](https://api.whatsapp.com/send/?phone=6282132129792&text=+Hallo!!+saya+tertarik+untuk+membahas+kerja+sama+dengan+Anda+di+bidang+GIS+dan+pemetaan&type=phone_number&app_absent=0)
 
 ---
 <p align="center">

@@ -14,7 +14,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper)}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:4px solid var(--pink);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -92,14 +92,16 @@ section{padding:80px 0;border-bottom:var(--border)}
 .about p{font-size:22px;max-width:38ch}
 .about blockquote{font-family:var(--display);font-size:clamp(28px,4vw,44px);line-height:1.05;margin-top:32px;padding-left:20px;border-left:12px solid var(--pink)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.stat{border:var(--border);padding:20px;font-family:var(--display);font-size:24px;line-height:1.05;min-height:130px;display:flex;align-items:flex-end}
+.stat{border:var(--border);padding:20px;font-family:var(--display);font-size:24px;line-height:1.05;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end}
+.stat{font-family:var(--body);font-weight:800;font-size:17px;line-height:1.25}
+.stat b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin-bottom:6px}
 .stat:nth-child(1){background:var(--cyan)}.stat:nth-child(2){background:var(--green)}
 .stat:nth-child(3){background:var(--pink)}.stat:nth-child(4){background:var(--yellow)}
 
 /* EXPERIENCE: kronologi, jadi tahun adalah penandanya */
 #experience{background:var(--cyan)}
 .job{display:grid;grid-template-columns:170px 1fr;border:var(--border);background:var(--paper);box-shadow:var(--shadow);margin-bottom:28px}
-.job .yr{background:var(--ink);color:var(--yellow);font-family:var(--display);font-size:28px;line-height:1;padding:22px 18px}
+.job .yr{background:var(--ink);color:var(--yellow);font-family:var(--display);font-size:22px;line-height:1;padding:22px 18px}
 .job .body{padding:22px 26px}
 .job h3{font-size:28px;margin-bottom:4px}
 .job .org{font-weight:800;margin-bottom:12px}
@@ -128,6 +130,15 @@ section{padding:80px 0;border-bottom:var(--border)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .chip{border:3px solid var(--ink);padding:2px 12px;font-weight:800;font-size:15px;background:var(--yellow)}
 .proj .btn{margin-top:auto;align-self:flex-start}
+.proj>img{width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;margin:-26px -26px 22px;border-bottom:var(--border)}
+.proj .note{margin:auto 0 0;font-weight:800;font-size:16px}
+.case{margin-bottom:18px}
+.case dt{font-weight:800}
+.case dd{margin-bottom:10px}
+.sub{font-size:32px;margin-bottom:22px}
+.subhead{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:56px 0 22px}
+.subhead .sub{margin:0}
+.subhead .tag{font-weight:800;border:var(--border);padding:2px 12px;background:var(--yellow)}
 .stack{margin-top:40px;border:var(--border);background:var(--ink);color:var(--paper);padding:22px 26px;box-shadow:var(--shadow)}
 .stack b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--yellow);margin-right:12px}
 
